@@ -91,17 +91,18 @@
 <!-- OSS:START -->
 <p>
   <img src="https://img.shields.io/badge/PRs%20merged-12-2ea44f?style=flat-square&logo=github" alt="12 PRs merged" />
-  <img src="https://img.shields.io/badge/In%20review-4-dbab09?style=flat-square&logo=github" alt="4 PRs in review" />
+  <img src="https://img.shields.io/badge/In%20review-5-dbab09?style=flat-square&logo=github" alt="5 PRs in review" />
   <img src="https://img.shields.io/badge/Projects-7-6f42c1?style=flat-square&logo=cncf&logoColor=white" alt="7 projects" />
   <img src="https://img.shields.io/badge/Shipped%20in-kgateway%20v2.5-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Shipped in kgateway v2.5" />
   <img src="https://img.shields.io/badge/Language-Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
-  <img src="https://img.shields.io/badge/Updated-25%20Nov%202026-555?style=flat-square" alt="Updated 25 Nov 2026" />
+  <img src="https://img.shields.io/badge/Updated-29%20Nov%202026-555?style=flat-square" alt="Updated 29 Nov 2026" />
 </p>
 
 **Pull requests**
 
 | Project | PR | What I did | Size | Timeline | Status |
 |---|---|---|---|---|---|
+| [Jaeger](https://github.com/jaegertracing/jaeger) (CNCF) | [#10311](https://github.com/jaegertracing/jaeger/pull/10311) | MCP metrics used the client-sent tool name as a label, so unknown names each created a new series; now only registered tools keep their name and the rest are `_OTHER`, with a test. Found and measured it myself ([#10310](https://github.com/jaegertracing/jaeger/issues/10310)) | 3 files · +73 −1 | Opened 28 Nov 2026 | <img src="https://img.shields.io/badge/In%20review-dbab09?style=flat-square&logo=github&logoColor=white" alt="In review" /> |
 | [KEDA](https://github.com/kedacore/keda) (CNCF) | [#8356](https://github.com/kedacore/keda/pull/8356) | gRPC client metrics for the Temporal scaler ([#8350](https://github.com/kedacore/keda/issues/8350)); the connect-time call is labelled `initialization`. Approved by a reviewer after one change; Temporal e2e passed | 2 files · +124 −9 | Opened 10 Nov 2026 · approved 11 Nov · Temporal e2e passed | <img src="https://img.shields.io/badge/In%20review-dbab09?style=flat-square&logo=github&logoColor=white" alt="In review" /><br><img src="https://img.shields.io/badge/Approved-0e8a16?style=flat-square&logo=github&logoColor=white" alt="Approved" /><br><img src="https://img.shields.io/badge/e2e-passed-0e8a16?style=flat-square&logo=kubernetes&logoColor=white" alt="e2e passed" /> |
 | [Apache SkyWalking BanyanDB](https://github.com/apache/skywalking-banyandb) | [#1465](https://github.com/apache/skywalking-banyandb/pull/1465) | MCP HTTP client reported request timeouts as generic errors (it aborted with a string, so the timeout checks never ran); fix aborts with a `TimeoutError`, 3 tests. Found it myself and filed [apache/skywalking#14206](https://github.com/apache/skywalking/issues/14206); milestone BanyanDB 0.12.0 | 3 files · +74 −1 | Opened 8 Nov → merged 13 Nov 2026 | <img src="https://img.shields.io/badge/Merged-2ea44f?style=flat-square&logo=github&logoColor=white" alt="Merged" /> |
 | [Apache Camel K](https://github.com/apache/camel-k) | [#6934](https://github.com/apache/camel-k/pull/6934) | Complexity linters (gocyclo, gocognit, cyclop) enabled at current-max thresholds ([#5486](https://github.com/apache/camel-k/issues/5486)), so complexity can't grow | 27 files · +43 −8 | Opened 5 Nov → merged 7 Nov 2026 | <img src="https://img.shields.io/badge/Merged-2ea44f?style=flat-square&logo=github&logoColor=white" alt="Merged" /> |
