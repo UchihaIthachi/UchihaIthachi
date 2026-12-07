@@ -66,7 +66,12 @@
 - **Event-sourced CQRS** order path: a **Chronicle Queue** write-ahead journal with **PostgreSQL** as an async read model, so no database write sits between a trader and the exchange
 - **FIX 5.0 SP2** order routing and drop copy (**QuickFIX/J**), and a custom Java NIO decoder for the **MITCH** UDP multicast feed (A/B feeds, snapshot recovery)
 - Designed an **exchange simulator** (Python control plane, Java matching engine) that replays 1,700+ real exchange conversations with **zero parity failures**
-- Failover drills, soak tests and drop-copy reconciliation; Prometheus, Grafana and OpenSearch observability; tamper-evident audit log; **1,300+ automated tests** in CI
+- Crash recovery measured under load: killed with no warning, **365 open orders restored**, order entry back in about **2 s**, **0 lost, 0 duplicated**; endpoint failover in about **32 s** on the exchange's test environment
+- Fault injection on demand: **29 named faults**, 3 crash points on the order path and 13 process and host faults; restart gate that fails closed until every in-flight order is accounted for
+- Performance by evidence: **200+ logged experiments** with a broad-to-narrow method, an open-loop load generator and an "invalid run" verdict; 6-hour soak with GC pauses at most **0.20%** of any hour
+- **54 SLO alert rules** with checked runbooks and a dead-man switch, 9 dashboards; local-only security scanning incl. checks for AI-written code; tamper-evident audit log
+- **1,300+ automated tests** in 8 CI jobs; the certification suite runs against **two independent simulators**; 146 requirements linked to evidence and a 62-item readiness checklist
+- Built with an **AI agent under guardrails**: agent-ready repo, the agent drafts and I review, run the lab and commit; every agent mistake became a rule or a check
 
 **Research and Development Engineer (Internship)** · Empathic Computing Laboratory, University of Auckland · Remote · *Mar 2026 – Aug 2026*
 - Technical design of a modular mobile–wearable sensing pipeline (**Kotlin**, **WearOS**) for digital mental health research
