@@ -49,7 +49,7 @@
 
   <p>
     At CAL I build an in-house electronic trading platform connected directly to the Colombo Stock Exchange
-    (FIX 5.0 SP2 order routing, an event-sourced engine on Chronicle Queue, Java 21). Outside work I contribute to CNCF and Kubeflow projects in Go.
+    (FIX 5.0 SP2 order routing, Java 21, Chronicle Queue). Outside work I contribute to CNCF and Kubeflow projects in Go.
     When I’m not shipping production-grade backends or tuning infra, I’m grinding <b>LeetCode</b> &amp; <b>HackerRank</b>.
   </p>
 
@@ -61,17 +61,11 @@
 <summary><b>💼 Experience</b></summary>
 
 **Software Engineer – Trading Systems** · CAL · Colombo, Sri Lanka · *Sep 2026 – Present*
-- Building and owning CAL's in-house electronic trading platform: a direct gateway to the **Colombo Stock Exchange (CSE)**, plus the dealing, operations, testing and compliance tools around it
-- Led CSE's **188-case exchange certification**, with a Certification Runner that compares every FIX field with CSE's expected values and explains each difference
-- **Event-sourced CQRS** order path: a **Chronicle Queue** write-ahead journal with **PostgreSQL** as an async read model, so no database write sits between a trader and the exchange
-- **FIX 5.0 SP2** order routing and drop copy (**QuickFIX/J**), and a custom Java NIO decoder for the **MITCH** UDP multicast feed (A/B feeds, snapshot recovery)
-- Designed an **exchange simulator** (Python control plane, Java matching engine) that replays 1,700+ real exchange conversations with **zero parity failures**
-- Crash recovery measured under load: killed with no warning, **365 open orders restored**, order entry back in about **2 s**, **0 lost, 0 duplicated**; endpoint failover in about **32 s** on the exchange's test environment
-- Fault injection on demand: **29 named faults**, 3 crash points on the order path and 13 process and host faults; restart gate that fails closed until every in-flight order is accounted for
-- Performance by evidence: **200+ logged experiments** with a broad-to-narrow method, an open-loop load generator and an "invalid run" verdict; 6-hour soak with GC pauses at most **0.20%** of any hour
-- **54 SLO alert rules** with checked runbooks and a dead-man switch, 9 dashboards; local-only security scanning incl. checks for AI-written code; tamper-evident audit log
-- **1,300+ automated tests** in 8 CI jobs; the certification suite runs against **two independent simulators**; 146 requirements linked to evidence and a 62-item readiness checklist
-- Built with an **AI agent under guardrails**: agent-ready repo, the agent drafts and I review, run the lab and commit; every agent mistake became a rule or a check
+- Building CAL's in-house electronic trading platform: a direct gateway to the **Colombo Stock Exchange (CSE)**, plus the dealing, operations and testing tools around it
+- Leading CSE's **188-case exchange certification** (in progress), with a tool that runs each case and checks the results against CSE's expected values
+- **FIX 5.0 SP2** trading and drop-copy sessions on QuickFIX/J; a Java NIO decoder for the **MITCH** market-data feed; Java 21, Chronicle Queue, PostgreSQL
+- Built an **exchange simulator** for testing, plus failure and recovery tests, performance tests, monitoring (Prometheus, Grafana, OpenSearch) and security checks
+- Built with an **AI agent** under CI checks: the agent drafts, I review and make every commit
 
 **Research and Development Engineer (Internship)** · Empathic Computing Laboratory, University of Auckland · Remote · *Mar 2026 – Aug 2026*
 - Technical design of a modular mobile–wearable sensing pipeline (**Kotlin**, **WearOS**) for digital mental health research
